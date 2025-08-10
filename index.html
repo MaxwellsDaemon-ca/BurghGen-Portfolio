@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BurghGen — Capstone Project Portfolio</title>
+  <meta name="description" content="BurghGen is a web-based 2D procedural medieval town & city generator built with React, TypeScript, PixiJS, and Spring Boot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0b0e14;
+      --panel:#121722;
+      --panel-2:#0f1420;
+      --text:#eaf2ff;
+      --muted:#a8b3c7;
+      --primary:#73c2ff;
+      --accent:#6df0c2;
+      --border:#1b2230;
+      --badge:#1a3850;
+      --code-bg:#0f1320;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:linear-gradient(180deg, rgba(11,14,20,.85), rgba(11,14,20,.55));
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-weight:800;letter-spacing:.5px}
+    .nav a{margin-left:16px;font-weight:600;color:var(--muted)}
+    .nav a:hover{color:var(--text)}
+    .hero{
+      padding:72px 0 40px;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(115,194,255,.12), transparent 60%),
+                  radial-gradient(800px 400px at 90% -20%, rgba(109,240,194,.10), transparent 60%);
+      border-bottom:1px solid var(--border);
+    }
+    h1{font-size:40px;line-height:1.1;margin:0 0 10px}
+    .subtitle{color:var(--muted);font-size:18px;max-width:840px}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 16px;border-radius:12px;border:1px solid var(--border);
+      background:var(--panel);color:var(--text);font-weight:700
+    }
+    .btn.primary{background:linear-gradient(180deg,#5eb7ff,#4593d6);color:#06111b;border:0}
+    .btn.secondary{background:var(--panel-2)}
+    .grid{display:grid;gap:18px}
+    .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:900px){.two,.three{grid-template-columns:1fr}}
+    section{padding:48px 0;border-bottom:1px solid var(--border)}
+    h2{font-size:28px;margin:0 0 12px}
+    p{color:var(--text);margin:8px 0 14px}
+    .card{
+      background:linear-gradient(180deg,var(--panel),var(--panel-2));
+      border:1px solid var(--border);border-radius:16px;padding:18px
+    }
+    .badge{display:inline-block;background:var(--badge);color:#cfe7ff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px}
+    ul{margin:8px 0 0 20px;color:var(--muted)}
+    li{margin:6px 0}
+    code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    pre{
+      background:var(--code-bg);border:1px solid var(--border);border-radius:14px;
+      padding:14px;overflow:auto;color:#d6e7ff
+    }
+    .cols{display:grid;gap:18px;grid-template-columns:2fr 3fr}
+    @media (max-width:900px){.cols{grid-template-columns:1fr}}
+    .diagram{
+      background:repeating-linear-gradient(90deg,rgba(255,255,255,0.02) 0 2px,transparent 2px 100px),
+                 repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 100px);
+      border:1px dashed var(--border);border-radius:14px;padding:16px;color:var(--muted)
+    }
+    footer{padding:26px 0;color:var(--muted)}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">BurghGen</div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#user-guide">User Guide</a>
+        <a href="#admin-guide">Admin Guide</a>
+        <a href="#design">Design</a>
+        <a href="#code">Code</a>
+        <a href="#incomplete">Status</a>
+        <a href="#links">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="badge">Senior Capstone • Procedural Generation</span>
+        <h1>Procedural Medieval Town & City Generator</h1>
+        <p class="subtitle">
+          BurghGen generates medieval-style terrain and road networks using seeded algorithms and renders them live with PixiJS.
+          This portfolio summarizes the project for instructors and employers: overview, user & admin guides, diagrams, and notable code.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://maxwellsdaemon-ca.github.io/BurghGen/" target="_blank" rel="noreferrer">Launch Live Demo</a>
+          <a class="btn secondary" href="https://github.com/MaxwellsDaemon-ca/BurghGen" target="_blank" rel="noreferrer">Source Code</a>
+          <a class="btn secondary" href="https://burghgen-backend.onrender.com/health" target="_blank" rel="noreferrer">Backend Health</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>Project Overview</h2>
+          <p>
+            BurghGen is a web-based 2D generator that layers <strong>noise‑driven terrain</strong>, <strong>water features</strong> (lake, river, seaside),
+            and <strong>Voronoi/MST-inspired roads</strong> to create naturalistic medieval maps. The renderer uses
+            <strong>corner-based 32×32 tiles</strong> for smooth blending between terrain types, with roads drawn over the base terrain.
+          </p>
+          <ul>
+            <li>Terrain types: grass, dirt, sand, water (with coastal sand gradients)</li>
+            <li>Water modes: lake (with outlets), river (winding/branched), seaside (coastlines, capes, inlets, harbor)</li>
+            <li>Roads: node placement (town/gates/districts), MST connections, terrain-aware carving</li>
+            <li>Viewport: zoom/pan; seed-based regeneration for reproducibility</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Stack & Deployment</h2>
+          <ul>
+            <li><strong>Frontend:</strong> React + TypeScript + PixiJS (Vite) — deployed to GitHub Pages</li>
+            <li><strong>Backend:</strong> Java 17 + Spring Boot — deployed to Render (Docker)</li>
+            <li><strong>Assets:</strong> Tiled-style pixel tiles; served from the frontend’s public folder</li>
+            <li><strong>Integration:</strong> Frontend calls backend via environment‑driven API base URL</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="user-guide">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>User Guide</h2>
+          <ol>
+            <li>Open the <a href="https://maxwellsdaemon-ca.github.io/BurghGen/" target="_blank" rel="noreferrer">Live Demo</a>.</li>
+            <li>Choose <em>type</em> (Lake, River, Seaside), <em>seed</em>, <em>width</em>, and <em>height</em>.</li>
+            <li>Click <strong>Generate</strong> to render your map. Use the mouse to pan and zoom.</li>
+          </ol>
+          <p class="muted">Tip: try different seeds (e.g., 1, 42, 1337) to see how topology changes.</p>
+        </div>
+        <div class="card">
+          <h2>Known Behavior</h2>
+          <ul>
+            <li>Initial load shows blank/gray canvas until tiles arrive from the backend and textures load.</li>
+            <li>On slow networks, assets (PNG tiles) may delay; rendering begins once they’re fetched.</li>
+            <li>Seeded runs are reproducible for the same configuration.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-guide">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>System Admin Guide</h2>
+          <h3>Frontend (GitHub Pages)</h3>
+          <ul>
+            <li>Vite config: <code>base</code> set to <code>/BurghGen/</code> (repo name; case‑sensitive)</li>
+            <li>Env: <code>.env.development</code> → <code>VITE_API_BASE=http://localhost:8080</code></li>
+            <li>Env: <code>.env.production</code> → <code>VITE_API_BASE=https://burghgen-backend.onrender.com</code></li>
+            <li>Assets in <code>public/assets/tilesets/</code>; referenced via <code>import.meta.env.BASE_URL</code></li>
+          </ul>
+          <h3>Backend (Render, Docker)</h3>
+          <ul>
+            <li><code>server.port=${PORT:8080}</code> in <code>application.properties</code></li>
+            <li>CORS allows <code>https://maxwellsdaemon-ca.github.io</code></li>
+            <li>Health endpoint at <code>/health</code> for uptime checks</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Project Structure</h2>
+          <pre><code>BurghGen/
+├─ burghgen-frontend/               # React + TS + PixiJS (Vite)
+│  ├─ public/assets/tilesets/       # PNG tiles
+│  └─ src/                          # components, types, utils
+├─ burghgen/                        # Spring Boot backend
+│  ├─ src/main/java/com/chancema/burghgen/
+│  │  ├─ controller/                # generation + health
+│  │  ├─ generation/road/           # road logic
+│  │  ├─ model/                     # models & enums
+│  │  ├─ service/                   # terrain & map generation
+│  │  └─ util/                      # helpers
+│  └─ src/main/resources/
+│     └─ application.properties
+└─ Dockerfile                       # builds backend for Render</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="design">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>System Architecture</h2>
+          <div class="diagram">
+            <pre><code>[User Browser]
+    ⇅ HTTP(S)
+[GitHub Pages: Frontend (Vite/React/Pixi)]
+    ⇅ JSON (seed, type, width, height → tiles)
+[Render: Spring Boot Generation Engine]</code></pre>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Data Flow</h2>
+          <div class="diagram">
+            <pre><code>User Input → Frontend UI → GET /generate → Backend generates tiles
+                              ← JSON tiles ←
+                 PixiJS renders tiles with corner-based indexing</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <h2>Selected Code Snippets</h2>
+        <div class="cols">
+          <div class="card">
+            <h3>Frontend — Tile Rendering (PixiJS)</h3>
+            <pre><code class="language-ts">// Load tileset texture and render visible tiles
+Assets.load([TERRAIN_TILESET_PATH, ROAD_TILESET_PATH]).then((resources) =&gt; {
+  const terrainTexture = resources[TERRAIN_TILESET_PATH] as PIXI.Texture;
+  const roadTexture = resources[ROAD_TILESET_PATH] as PIXI.Texture;
+
+  const terrainBase = terrainTexture.baseTexture;
+  const roadBase = roadTexture.baseTexture;
+
+  for (let y = 0; y &lt; height; y++) {
+    for (let x = 0; x &lt; width; x++) {
+      const tile = tileMap[y][x];
+
+      // --- Render base terrain tile ---
+      const tileIndex = getCornerTileIndex(x, y, tileMap, seed);
+      if (tileIndex !== -1) {
+        const { x: tx, y: ty } = getTileCoords(tileIndex, TILE_SIZE, TILE_SIZE, TERRAIN_TILE_COLUMNS);
+        const frame = new PIXI.Rectangle(tx, ty, TILE_SIZE, TILE_SIZE);
+        const terrainTexture = new PIXI.Texture(terrainBase, frame);
+
+        const terrainSprite = new PIXI.Sprite(terrainTexture);
+        terrainSprite.x = x * TILE_SIZE;
+        terrainSprite.y = y * TILE_SIZE;
+        terrainSprite.zIndex = 0;
+        app.stage.addChild(terrainSprite);
+      }
+
+      // --- Render road overlay if applicable ---
+      if (tile.hasRoad &amp;&amp; tile.roadTileId !== undefined &amp;&amp; tile.roadTileId !== -1) {
+        const { x: rx, y: ry } = getTileCoords(tile.roadTileId, TILE_SIZE, TILE_SIZE, ROAD_TILE_COLUMNS);
+        const roadFrame = new PIXI.Rectangle(rx, ry, TILE_SIZE, TILE_SIZE);
+        const roadTexture = new PIXI.Texture(roadBase, roadFrame);
+
+        const roadSprite = new PIXI.Sprite(roadTexture);
+        roadSprite.x = x * TILE_SIZE;
+        roadSprite.y = y * TILE_SIZE;
+        roadSprite.zIndex = 10;
+        app.stage.addChild(roadSprite);
+      }
+    }
+  }
+
+  app.stage.sortableChildren = true;
+});</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>Backend — River Generation (Java)</h3>
+            <pre><code class="language-java">/**
+ * Generates a primary river with optional branches and loops.
+ *
+ * @param map  2D grid of TerrainTypes to write into.
+ * @param seed RNG seed for deterministic generation.
+ */
+private void generateRiver(TerrainType[][] map, long seed) {
+  Random rng = new Random(seed);
+  int height = map.length;
+  int width = map[0].length;
+
+  // River thickness scales with map size
+  int riverThickness = Math.max(1, Math.min(3, Math.min(width, height) / 32));
+
+  // Start and end points must be on different edges and far apart
+  int[] start = randomEdgePoint(width, height, rng);
+  int[] end = randomEdgePoint(width, height, rng);
+  while (sameEdge(start, end, width, height) || !isFarEnough(start, end, width, height)) {
+    end = randomEdgePoint(width, height, rng);
+  }
+
+  // Begin carving main river path
+  List&lt;int[]&gt; mainRiverPath = new ArrayList&lt;&gt;();
+  int x = start[0];
+  int y = start[1];
+
+  // Carve a meandering river from start to end
+  while (x != end[0] || y != end[1]) {
+    carveCircle(map, x, y, riverThickness);  // Carve a river segment
+    mainRiverPath.add(new int[]{x, y});      // Track the path
+
+    // Bias movement toward end point
+    if (rng.nextDouble() &lt; 0.6) {
+      if (x &lt; end[0]) x++;
+      else if (x &gt; end[0]) x--;
+    } else {
+      if (y &lt; end[1]) y++;
+      else if (y &gt; end[1]) y--;
+    }
+
+    // Occasional wobble for natural shape
+    if (rng.nextDouble() &lt; 0.2) {
+      x += rng.nextInt(3) - 1;
+      y += rng.nextInt(3) - 1;
+    }
+
+    // Clamp to map bounds
+    x = Math.max(0, Math.min(width - 1, x));
+    y = Math.max(0, Math.min(height - 1, y));
+  }
+
+  // Optional rejoining branch (loop)
+  if (rng.nextDouble() &lt; 0.5 &amp;&amp; mainRiverPath.size() &gt; 20) {
+    int maxTries = 10;
+    for (int attempt = 0; attempt &lt; maxTries; attempt++) {
+      int i1 = rng.nextInt(mainRiverPath.size() / 2);
+      int i2 = mainRiverPath.size() / 2 + rng.nextInt(mainRiverPath.size() / 2);
+
+      // Ensure points aren't too close together
+      if (Math.abs(i1 - i2) &lt; mainRiverPath.size() / 4) continue;
+
+      int[] loopStart = mainRiverPath.get(i1);
+      int[] loopEnd = mainRiverPath.get(i2);
+
+      // Carve a small offshoot path that rejoins
+      carveBranch(map, loopStart[0], loopStart[1], loopEnd[0], loopEnd[1], rng, riverThickness - 1);
+      break;
+    }
+  }
+
+  // Optional diverging branch that exits to a different edge
+  if (rng.nextDouble() &lt; 0.5 &amp;&amp; mainRiverPath.size() &gt; 20) {
+    int[] branchSource = mainRiverPath.get(mainRiverPath.size() / 2 + rng.nextInt(mainRiverPath.size() / 2));
+    int[] exit = randomEdgePoint(width, height, rng);
+
+    // Avoid same-edge exits
+    while (sameEdge(branchSource, exit, width, height)) {
+      exit = randomEdgePoint(width, height, rng);
+    }
+
+    // Carve a diverging branch toward the new edge
+    carveBranch(map, branchSource[0], branchSource[1], exit[0], exit[1], rng, riverThickness - 1);
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="incomplete">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>Project Status & Incomplete Areas</h2>
+          <p>
+            BurghGen was developed within a fixed capstone window. Core terrain, water, and road generation are functional;
+            remaining features were deferred due to time constraints:
+          </p>
+          <ul>
+            <li>Procedural building placement and districts</li>
+            <li>Landmark generation</li>
+            <li>Expanded decorative props (trees, docks, rocks)</li>
+            <li>Config save/load</li>
+            <li>Full TMX/TSX asset selection integration</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>What’s Next</h2>
+          <ul>
+            <li>District rules anchored to road graph</li>
+            <li>Weighted landmark placement near key nodes (harbor, gates, center)</li>
+            <li>Improved biome blending + performance profiling on large maps</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="links">
+      <div class="wrap grid three">
+        <div class="card">
+          <h2>Live Demo</h2>
+          <p><a href="https://maxwellsdaemon-ca.github.io/BurghGen/" target="_blank" rel="noreferrer">https://maxwellsdaemon-ca.github.io/BurghGen/</a></p>
+        </div>
+        <div class="card">
+          <h2>Backend</h2>
+          <p><a href="https://burghgen-backend.onrender.com" target="_blank" rel="noreferrer">https://burghgen-backend.onrender.com</a></p>
+        </div>
+        <div class="card">
+          <h2>Source Code</h2>
+          <p><a href="https://github.com/MaxwellsDaemon-ca/BurghGen" target="_blank" rel="noreferrer">https://github.com/MaxwellsDaemon-ca/BurghGen</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p>© <span id="y"></span> Chance Anderson — BurghGen Capstone Portfolio</p>
+        <p class="muted">Assets credit: free/open pixel tiles; Tiled Map Editor (mapeditor.org). All rights to respective creators.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

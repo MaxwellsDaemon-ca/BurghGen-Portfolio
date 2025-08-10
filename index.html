@@ -227,21 +227,23 @@
     </section>
 
     <section id="code">
-      <div class="wrap">
-        <h2>Selected Code Snippets</h2>
-        <div class="cols">
-          <div class="card">
-            <h3>Frontend — Tile Rendering (PixiJS)</h3>
-            <pre><code class="language-ts">// Load tileset texture and render visible tiles
-Assets.load([TERRAIN_TILESET_PATH, ROAD_TILESET_PATH]).then((resources) =&gt; {
+  <h2>Selected Code Snippets</h2>
+  <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+    
+    <div style="flex: 1; min-width: 300px;">
+      <h3>Frontend: Tile Rendering</h3>
+      <div style="background-color: #1e1e1e; padding: 1rem; border-radius: 5px; overflow-x: auto;">
+        <pre style="margin: 0; color: #d4d4d4; white-space: pre;">
+<code>// Load tileset texture and render visible tiles
+Assets.load([TERRAIN_TILESET_PATH, ROAD_TILESET_PATH]).then((resources) => {
   const terrainTexture = resources[TERRAIN_TILESET_PATH] as PIXI.Texture;
   const roadTexture = resources[ROAD_TILESET_PATH] as PIXI.Texture;
 
   const terrainBase = terrainTexture.baseTexture;
   const roadBase = roadTexture.baseTexture;
 
-  for (let y = 0; y &lt; height; y++) {
-    for (let x = 0; x &lt; width; x++) {
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
       const tile = tileMap[y][x];
 
       // --- Render base terrain tile ---
@@ -259,7 +261,7 @@ Assets.load([TERRAIN_TILESET_PATH, ROAD_TILESET_PATH]).then((resources) =&gt; {
       }
 
       // --- Render road overlay if applicable ---
-      if (tile.hasRoad &amp;&amp; tile.roadTileId !== undefined &amp;&amp; tile.roadTileId !== -1) {
+      if (tile.hasRoad && tile.roadTileId !== undefined && tile.roadTileId !== -1) {
         const { x: rx, y: ry } = getTileCoords(tile.roadTileId, TILE_SIZE, TILE_SIZE, ROAD_TILE_COLUMNS);
         const roadFrame = new PIXI.Rectangle(rx, ry, TILE_SIZE, TILE_SIZE);
         const roadTexture = new PIXI.Texture(roadBase, roadFrame);
@@ -274,99 +276,106 @@ Assets.load([TERRAIN_TILESET_PATH, ROAD_TILESET_PATH]).then((resources) =&gt; {
   }
 
   app.stage.sortableChildren = true;
-});</code></pre>
-          </div>
+});</code>
+        </pre>
+      </div>
+    </div>
 
-          <div class="card">
-            <h3>Backend — River Generation (Java)</h3>
-            <pre><code class="language-java">/**
+    <div style="flex: 1; min-width: 300px;">
+      <h3>Backend: River Generation</h3>
+      <div style="background-color: #1e1e1e; padding: 1rem; border-radius: 5px; overflow-x: auto;">
+        <pre style="margin: 0; color: #d4d4d4; white-space: pre;">
+<code>/**
  * Generates a primary river with optional branches and loops.
  *
- * @param map  2D grid of TerrainTypes to write into.
+ * @param map 2D grid of TerrainTypes to write into.
  * @param seed RNG seed for deterministic generation.
  */
 private void generateRiver(TerrainType[][] map, long seed) {
-  Random rng = new Random(seed);
-  int height = map.length;
-  int width = map[0].length;
+    Random rng = new Random(seed);
+    int height = map.length;
+    int width = map[0].length;
 
-  // River thickness scales with map size
-  int riverThickness = Math.max(1, Math.min(3, Math.min(width, height) / 32));
+    // River thickness scales with map size
+    int riverThickness = Math.max(1, Math.min(3, Math.min(width, height) / 32));
 
-  // Start and end points must be on different edges and far apart
-  int[] start = randomEdgePoint(width, height, rng);
-  int[] end = randomEdgePoint(width, height, rng);
-  while (sameEdge(start, end, width, height) || !isFarEnough(start, end, width, height)) {
-    end = randomEdgePoint(width, height, rng);
-  }
-
-  // Begin carving main river path
-  List&lt;int[]&gt; mainRiverPath = new ArrayList&lt;&gt;();
-  int x = start[0];
-  int y = start[1];
-
-  // Carve a meandering river from start to end
-  while (x != end[0] || y != end[1]) {
-    carveCircle(map, x, y, riverThickness);  // Carve a river segment
-    mainRiverPath.add(new int[]{x, y});      // Track the path
-
-    // Bias movement toward end point
-    if (rng.nextDouble() &lt; 0.6) {
-      if (x &lt; end[0]) x++;
-      else if (x &gt; end[0]) x--;
-    } else {
-      if (y &lt; end[1]) y++;
-      else if (y &gt; end[1]) y--;
+    // Start and end points must be on different edges and far apart
+    int[] start = randomEdgePoint(width, height, rng);
+    int[] end = randomEdgePoint(width, height, rng);
+    while (sameEdge(start, end, width, height) || !isFarEnough(start, end, width, height)) {
+        end = randomEdgePoint(width, height, rng);
     }
 
-    // Occasional wobble for natural shape
-    if (rng.nextDouble() &lt; 0.2) {
-      x += rng.nextInt(3) - 1;
-      y += rng.nextInt(3) - 1;
+    // Begin carving main river path
+    List&lt;int[]&gt; mainRiverPath = new ArrayList<>();
+    int x = start[0];
+    int y = start[1];
+
+    // Carve a meandering river from start to end
+    while (x != end[0] || y != end[1]) {
+        carveCircle(map, x, y, riverThickness);  // Carve a river segment
+        mainRiverPath.add(new int[]{x, y});      // Track the path
+
+        // Bias movement toward end point
+        if (rng.nextDouble() &lt; 0.6) {
+            if (x &lt; end[0]) x++;
+            else if (x &gt; end[0]) x--;
+        } else {
+            if (y &lt; end[1]) y++;
+            else if (y &gt; end[1]) y--;
+        }
+
+        // Occasional wobble for natural shape
+        if (rng.nextDouble() &lt; 0.2) {
+            x += rng.nextInt(3) - 1;
+            y += rng.nextInt(3) - 1;
+        }
+
+        // Clamp to map bounds
+        x = Math.max(0, Math.min(width - 1, x));
+        y = Math.max(0, Math.min(height - 1, y));
     }
 
-    // Clamp to map bounds
-    x = Math.max(0, Math.min(width - 1, x));
-    y = Math.max(0, Math.min(height - 1, y));
-  }
+    // Optional rejoining branch (loop)
+    if (rng.nextDouble() &lt; 0.5 && mainRiverPath.size() &gt; 20) {
+        int maxTries = 10;
+        for (int attempt = 0; attempt &lt; maxTries; attempt++) {
+            int i1 = rng.nextInt(mainRiverPath.size() / 2);
+            int i2 = mainRiverPath.size() / 2 + rng.nextInt(mainRiverPath.size() / 2);
 
-  // Optional rejoining branch (loop)
-  if (rng.nextDouble() &lt; 0.5 &amp;&amp; mainRiverPath.size() &gt; 20) {
-    int maxTries = 10;
-    for (int attempt = 0; attempt &lt; maxTries; attempt++) {
-      int i1 = rng.nextInt(mainRiverPath.size() / 2);
-      int i2 = mainRiverPath.size() / 2 + rng.nextInt(mainRiverPath.size() / 2);
+            // Ensure points aren't too close together
+            if (Math.abs(i1 - i2) &lt; mainRiverPath.size() / 4) continue;
 
-      // Ensure points aren't too close together
-      if (Math.abs(i1 - i2) &lt; mainRiverPath.size() / 4) continue;
+            int[] loopStart = mainRiverPath.get(i1);
+            int[] loopEnd = mainRiverPath.get(i2);
 
-      int[] loopStart = mainRiverPath.get(i1);
-      int[] loopEnd = mainRiverPath.get(i2);
-
-      // Carve a small offshoot path that rejoins
-      carveBranch(map, loopStart[0], loopStart[1], loopEnd[0], loopEnd[1], rng, riverThickness - 1);
-      break;
-    }
-  }
-
-  // Optional diverging branch that exits to a different edge
-  if (rng.nextDouble() &lt; 0.5 &amp;&amp; mainRiverPath.size() &gt; 20) {
-    int[] branchSource = mainRiverPath.get(mainRiverPath.size() / 2 + rng.nextInt(mainRiverPath.size() / 2));
-    int[] exit = randomEdgePoint(width, height, rng);
-
-    // Avoid same-edge exits
-    while (sameEdge(branchSource, exit, width, height)) {
-      exit = randomEdgePoint(width, height, rng);
+            // Carve a small offshoot path that rejoins
+            carveBranch(map, loopStart[0], loopStart[1], loopEnd[0], loopEnd[1], rng, riverThickness - 1);
+            break;
+        }
     }
 
-    // Carve a diverging branch toward the new edge
-    carveBranch(map, branchSource[0], branchSource[1], exit[0], exit[1], rng, riverThickness - 1);
-  }
-}</code></pre>
-          </div>
-        </div>
+    // Optional diverging branch that exits to a different edge
+    if (rng.nextDouble() &lt; 0.5 && mainRiverPath.size() &gt; 20) {
+        int[] branchSource = mainRiverPath.get(mainRiverPath.size() / 2 + rng.nextInt(mainRiverPath.size() / 2));
+        int[] exit = randomEdgePoint(width, height, rng);
+
+        // Avoid same-edge exits
+        while (sameEdge(branchSource, exit, width, height)) {
+            exit = randomEdgePoint(width, height, rng);
+        }
+
+        // Carve a diverging branch toward the new edge
+        carveBranch(map, branchSource[0], branchSource[1], exit[0], exit[1], rng, riverThickness - 1);
+    }
+}</code>
+        </pre>
       </div>
-    </section>
+    </div>
+
+  </div>
+</section>
+
 
     <section id="incomplete">
       <div class="wrap grid two">
